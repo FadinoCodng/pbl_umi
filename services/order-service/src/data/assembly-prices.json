@@ -1,0 +1,261 @@
+{
+  "products": {
+    "prod-nasi-goreng": {
+      "kind": "food",
+      "variantIngredients": {
+        "nasgor-telur": "telur",
+        "nasgor-bakso": "bakso",
+        "nasgor-ayam": "ayam",
+        "nasgor-petai": "petai"
+      },
+      "ingredients": {
+        "nasi": { "name": "Nasi Goreng", "group": "base", "price": 0 },
+        "telur": { "name": "Telur Mata Sapi", "group": "protein", "price": 0 },
+        "ayam": { "name": "Ayam Suwir", "group": "protein", "price": 3000 },
+        "bakso": { "name": "Bakso Sapi", "group": "protein", "price": 3000 },
+        "petai": { "name": "Petai", "group": "topping", "price": 3000 },
+        "sambal": { "name": "Sambal", "group": "sauce", "price": 0 },
+        "timun": { "name": "Timun", "group": "vegetable", "price": 0 },
+        "tomat": { "name": "Tomat", "group": "vegetable", "price": 0 },
+        "kerupuk": { "name": "Kerupuk", "group": "topping", "price": 2000 },
+        "bawang": { "name": "Bawang Goreng", "group": "topping", "price": 1000 }
+      }
+    },
+    "prod-kebab": {
+      "kind": "food",
+      "variantIngredients": {
+        "kebab-telur": "telur",
+        "kebab-keju": "keju",
+        "kebab-daging-keju": "keju",
+        "kebab-daging-telur": "telur",
+        "kebab-spesial": "keju"
+      },
+      "ingredients": {
+        "daging": { "name": "Daging Kebab", "group": "base", "price": 0 },
+        "selada": { "name": "Selada", "group": "vegetable", "price": 1000 },
+        "tomat": { "name": "Tomat", "group": "vegetable", "price": 1000 },
+        "keju": { "name": "Keju", "group": "topping", "price": 2000 },
+        "telur": { "name": "Telur", "group": "protein", "price": 3000 },
+        "saus": { "name": "Saus Kebab", "group": "sauce", "price": 2000 },
+        "bawang": { "name": "Bawang Bombay", "group": "topping", "price": 1000 }
+      }
+    },
+    "prod-burger": {
+      "kind": "food",
+      "variantIngredients": {
+        "burger-daging-telur": "telur",
+        "burger-daging-keju": "keju",
+        "burger-spesial": "keju"
+      },
+      "ingredients": {
+        "roti-bawah": { "name": "Roti Bawah", "group": "base", "price": 0 },
+        "patty": { "name": "Patty Sapi", "group": "protein", "price": 0 },
+        "keju": { "name": "Keju", "group": "topping", "price": 3000 },
+        "telur": { "name": "Telur", "group": "protein", "price": 4000 },
+        "selada": { "name": "Selada", "group": "vegetable", "price": 2000 },
+        "tomat": { "name": "Tomat", "group": "vegetable", "price": 2000 },
+        "patty-extra": { "name": "Patty Extra", "group": "protein", "price": 5000 },
+        "saus": { "name": "Saus Spesial", "group": "sauce", "price": 2000 },
+        "roti-atas": { "name": "Roti Atas", "group": "base", "price": 0 }
+      }
+    },
+    "prod-bakso": {
+      "kind": "food",
+      "variantIngredients": {
+        "bakso-urat": "bakso",
+        "bakso-telur": "telur",
+        "bakso-komplit": "telur"
+      },
+      "ingredients": {
+        "kuah": { "name": "Kuah Kaldu", "group": "base", "price": 0 },
+        "mie": { "name": "Mie", "group": "base", "price": 0 },
+        "bakso": { "name": "Bakso Sapi", "group": "protein", "price": 0 },
+        "tahu": { "name": "Tahu", "group": "topping", "price": 2000 },
+        "telur": { "name": "Telur", "group": "protein", "price": 3000 },
+        "sawi": { "name": "Sawi Hijau", "group": "vegetable", "price": 1000 },
+        "bawang": { "name": "Bawang Goreng", "group": "topping", "price": 1000 },
+        "sambal": { "name": "Sambal", "group": "sauce", "price": 2000 },
+        "kerupuk": { "name": "Kerupuk", "group": "topping", "price": 2000 }
+      }
+    },
+    "prod-mie-ayam": {
+      "kind": "food",
+      "variantIngredients": {
+        "mie-bakso": "bakso",
+        "mie-telur": "telur",
+        "mie-urat": "bakso",
+        "mie-komplit": "telur"
+      },
+      "ingredients": {
+        "kuah": { "name": "Kuah Kaldu", "group": "base", "price": 0 },
+        "mie": { "name": "Mie", "group": "base", "price": 0 },
+        "ayam": { "name": "Ayam Kecap", "group": "protein", "price": 0 },
+        "bakso": { "name": "Bakso", "group": "protein", "price": 2000 },
+        "telur": { "name": "Telur", "group": "protein", "price": 5000 },
+        "sawi": { "name": "Sawi Hijau", "group": "vegetable", "price": 1000 },
+        "bawang": { "name": "Bawang Goreng", "group": "topping", "price": 1000 },
+        "sambal": { "name": "Sambal", "group": "sauce", "price": 2000 },
+        "kerupuk": { "name": "Kerupuk", "group": "topping", "price": 2000 }
+      }
+    },
+    "prod-miso": {
+      "kind": "food",
+      "variantIngredients": {
+        "miso-bakso": "bakso",
+        "miso-telur": "telur",
+        "miso-urat": "bakso",
+        "miso-komplit": "telur"
+      },
+      "ingredients": {
+        "kuah": { "name": "Kuah Miso", "group": "base", "price": 0 },
+        "mie": { "name": "Mie Miso", "group": "base", "price": 0 },
+        "bakso": { "name": "Bakso", "group": "protein", "price": 2000 },
+        "telur": { "name": "Telur", "group": "protein", "price": 5000 },
+        "sawi": { "name": "Sawi Hijau", "group": "vegetable", "price": 1000 },
+        "bawang": { "name": "Bawang Goreng", "group": "topping", "price": 1000 },
+        "sambal": { "name": "Sambal", "group": "sauce", "price": 2000 }
+      }
+    },
+    "prod-lotek": {
+      "kind": "food",
+      "variantIngredients": {
+        "lotek-lontong": "lontong",
+        "lotek-bakso": "bakso",
+        "lotek-urat": "bakso",
+        "lotek-telur": "telur"
+      },
+      "ingredients": {
+        "sayuran": { "name": "Sayuran Segar", "group": "base", "price": 0 },
+        "lontong": { "name": "Lontong", "group": "base", "price": 2000 },
+        "bumbu": { "name": "Bumbu Kacang", "group": "sauce", "price": 0 },
+        "telur": { "name": "Telur", "group": "protein", "price": 3000 },
+        "bakso": { "name": "Bakso", "group": "protein", "price": 2000 },
+        "kerupuk": { "name": "Kerupuk", "group": "topping", "price": 2000 }
+      }
+    },
+    "prod-sandwich": {
+      "kind": "food",
+      "variantIngredients": {},
+      "ingredients": {
+        "roti-bawah": { "name": "Roti Bawah", "group": "base", "price": 0 },
+        "selada": { "name": "Selada", "group": "vegetable", "price": 2000 },
+        "tomat": { "name": "Tomat", "group": "vegetable", "price": 2000 },
+        "keju": { "name": "Keju", "group": "topping", "price": 3000 },
+        "telur": { "name": "Telur", "group": "protein", "price": 3000 },
+        "saus": { "name": "Saus", "group": "sauce", "price": 2000 },
+        "roti-atas": { "name": "Roti Atas", "group": "base", "price": 0 }
+      }
+    },
+    "prod-hottang": {
+      "kind": "food",
+      "variantIngredients": {
+        "hottang-keju": "mozarella"
+      },
+      "ingredients": {
+        "sosis": { "name": "Sosis", "group": "base", "price": 0 },
+        "mozarella": { "name": "Mozarella", "group": "topping", "price": 3000 },
+        "selada": { "name": "Selada", "group": "vegetable", "price": 1000 },
+        "saus": { "name": "Saus", "group": "sauce", "price": 2000 }
+      }
+    },
+    "prod-mozarella": {
+      "kind": "food",
+      "variantIngredients": {},
+      "ingredients": {
+        "mozarella": { "name": "Mozarella", "group": "base", "price": 0 },
+        "coklat": { "name": "Coklat", "group": "sauce", "price": 2000 },
+        "tiramisu": { "name": "Tiramisu", "group": "sauce", "price": 2000 },
+        "greentea": { "name": "Greentea", "group": "sauce", "price": 2000 },
+        "keju": { "name": "Keju Parut", "group": "topping", "price": 2000 }
+      }
+    },
+    "prod-es-cokelat": {
+      "kind": "beverage",
+      "variantIngredients": {
+        "escokelat-susu": "susu",
+        "escokelat-boba": "boba",
+        "escokelat-special": "boba"
+      },
+      "ingredients": {
+        "es": { "name": "Es Batu", "group": "ice", "price": 1000 },
+        "cokelat": { "name": "Cokelat Pekat", "group": "drink", "price": 0 },
+        "susu": { "name": "Susu Segar", "group": "drink", "price": 3000 },
+        "boba": { "name": "Boba", "group": "topping", "price": 3000 },
+        "whipped": { "name": "Whipped Cream", "group": "cream", "price": 2000 },
+        "serut": { "name": "Cokelat Serut", "group": "topping", "price": 2000 }
+      }
+    },
+    "prod-es-jeruk": {
+      "kind": "beverage",
+      "variantIngredients": {
+        "esjeruk-susu": "susu",
+        "esjeruk-madu": "madu",
+        "esjeruk-yakult": "yakult"
+      },
+      "ingredients": {
+        "es": { "name": "Es Batu", "group": "ice", "price": 1000 },
+        "jeruk": { "name": "Jeruk Segar", "group": "drink", "price": 0 },
+        "susu": { "name": "Susu", "group": "drink", "price": 3000 },
+        "madu": { "name": "Madu", "group": "drink", "price": 2000 },
+        "yakult": { "name": "Yakult", "group": "drink", "price": 3000 },
+        "boba": { "name": "Boba", "group": "topping", "price": 3000 },
+        "gula": { "name": "Gula Cair", "group": "topping", "price": 1000 }
+      }
+    },
+    "prod-jeruk-hangat": {
+      "kind": "beverage",
+      "variantIngredients": {
+        "jerukhangat-susu": "susu",
+        "jerukhangat-madu": "madu",
+        "jerukhangat-yakult": "yakult"
+      },
+      "ingredients": {
+        "jeruk": { "name": "Jeruk Hangat", "group": "drink", "price": 0 },
+        "madu": { "name": "Madu", "group": "drink", "price": 2000 },
+        "susu": { "name": "Susu", "group": "drink", "price": 3000 },
+        "yakult": { "name": "Yakult", "group": "drink", "price": 3000 },
+        "gula": { "name": "Gula Cair", "group": "topping", "price": 1000 }
+      }
+    },
+    "prod-juice-kurma": {
+      "kind": "beverage",
+      "variantIngredients": {
+        "kurma-alpukat": "alpukat",
+        "kurma-alpukat-kurma": "alpukat",
+        "kurma-pisang": "pisang"
+      },
+      "ingredients": {
+        "es": { "name": "Es Batu", "group": "ice", "price": 1000 },
+        "kurma": { "name": "Kurma", "group": "drink", "price": 0 },
+        "susu": { "name": "Susu", "group": "drink", "price": 3000 },
+        "alpukat": { "name": "Alpukat", "group": "topping", "price": 5000 },
+        "pisang": { "name": "Pisang", "group": "topping", "price": 5000 },
+        "boba": { "name": "Boba", "group": "topping", "price": 3000 },
+        "whipped": { "name": "Whipped Cream", "group": "cream", "price": 2000 }
+      }
+    }
+  },
+  "defaults": {
+    "food": {
+      "kind": "food",
+      "variantIngredients": {},
+      "ingredients": {
+        "base": { "name": "Dasar", "group": "base", "price": 0 },
+        "protein": { "name": "Protein", "group": "protein", "price": 3000 },
+        "egg": { "name": "Telur", "group": "protein", "price": 3000 },
+        "vegetable": { "name": "Sayuran", "group": "vegetable", "price": 1000 },
+        "sauce": { "name": "Saus", "group": "sauce", "price": 2000 }
+      }
+    },
+    "beverage": {
+      "kind": "beverage",
+      "variantIngredients": {},
+      "ingredients": {
+        "base": { "name": "Dasar", "group": "drink", "price": 0 },
+        "ice": { "name": "Es Batu", "group": "ice", "price": 1000 },
+        "milk": { "name": "Susu", "group": "topping", "price": 3000 },
+        "boba": { "name": "Boba", "group": "topping", "price": 3000 }
+      }
+    }
+  }
+}
