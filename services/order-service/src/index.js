@@ -8,6 +8,8 @@ import { seedIfEmpty } from './seed.js';
 import zoneRoutes from './routes/zones.js';
 import courierRoutes from './routes/couriers.js';
 import orderRoutes from './routes/orders.js';
+import paymentRoutes from './routes/payments.js';
+import deliveryRoutes from './routes/deliveries.js';
 import reportRoutes from './routes/reports.js';
 
 const app = express();
@@ -23,11 +25,16 @@ app.use('/uploads', express.static(UPLOAD_DIR));
 app.use('/api/zones', zoneRoutes);
 app.use('/api/couriers', courierRoutes);
 app.use('/api/orders', orderRoutes);
+app.use('/api/payments', paymentRoutes);
+app.use('/api/deliveries', deliveryRoutes);
 app.use('/api/reports', reportRoutes);
 
 app.use((err, _req, res, _next) => {
+  if (err?.statusCode === 502 || err?.statusCode === 503) {
+    return res.status(err.statusCode).json({ error: err.message });
+  }
   console.error('[order-service] error:', err);
-  res.status(500).json({ error: 'Terjadi kesalahan pada order-service.' });
+  return res.status(500).json({ error: 'Terjadi kesalahan pada order-service.' });
 });
 
 async function startWithRetry(retries = 10, delayMs = 2000) {

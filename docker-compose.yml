@@ -85,6 +85,7 @@ services:
       DATABASE_URL: postgres://${ORDER_DB_USER:-postgres}:${ORDER_DB_PASSWORD:-postgres}@order_db:5432/${ORDER_DB_NAME:-order_db}
       JWT_SECRET: ${JWT_SECRET:-kedai-ummi-pbl-dev-secret-change-in-production}
       UPLOAD_DIR: /app/uploads
+      CATALOG_SERVICE_URL: http://catalog-service:3002
     ports:
       - "${ORDER_PORT:-3003}:3003"
     volumes:

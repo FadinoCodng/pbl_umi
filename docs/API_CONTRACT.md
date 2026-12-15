@@ -74,7 +74,7 @@ Seluruh format field JSON menggunakan **camelCase** agar kompatibel langsung den
 
 ---
 
-## 3. Order & Delivery Service (`/api/orders`, `/api/zones`, `/api/couriers`, `/api/reports`)
+## 3. Order & Delivery Service (`/api/orders`, `/api/payments`, `/api/deliveries`, `/api/zones`, `/api/couriers`, `/api/reports`)
 
 ### Health
 - `GET /api/orders/health` — Cek status service & database
@@ -88,42 +88,33 @@ Seluruh format field JSON menggunakan **camelCase** agar kompatibel langsung den
 ### Couriers
 - `GET /api/couriers` — Daftar kurir (optional `?active=true`)
 - `POST /api/couriers` *(Admin)* — Tambah kurir (`{ "name", "phone", "active", "available" }`)
-- `PATCH /api/couriers/:id` *(Admin)* — Ubah kurir / ketersediaan
+- `PATCH /api/couriers/:id` *(Admin)* — Ubah kurir / ketersediaan (`available` otomatis `false` saat sedang mengantar)
 - `DELETE /api/couriers/:id` *(Admin)* — Hapus kurir
 
 ### Orders *(Auth)*
-- `GET /api/orders` — Pelanggan melihat order miliknya; Admin melihat semua order (optional `?status=...`)
+- `GET /api/orders` — Pelanggan melihat order miliknya; Admin melihat semua order (optional `?status=...&serviceType=...&paymentStatus=...&from=...&to=...&q=...`)
 - `GET /api/orders/:id` — Detail order (hanya pemilik atau Admin)
-- `POST /api/orders` — Buat order baru (checkout)
-  - Body:
-    ```json
-    {
-      "serviceType": "delivery",
-      "tableCode": null,
-      "addressText": "Jl. Melati No. 12...",
-      "zoneId": "zone-sekitar",
-      "paymentMethod": "qris",
-      "note": "Sambal dipisah",
-      "items": [
-        {
-          "productId": "prod-kebab",
-          "name": "Kebab",
-          "image": "assets/images/products/kebab.jpg",
-          "emoji": "🌯",
-          "variantName": "Daging Keju",
-          "unitPrice": 9000,
-          "qty": 2,
-          "note": ""
-        }
-      ]
-    }
-    ```
-  - Ongkir (`deliveryFee`) dihitung dari `zoneId` di Order Service (untuk `delivery`), dan `items` menyimpan snapshot harga/nama saat checkout.
+- `POST /api/orders` — Buat order baru (checkout). Harga produk/varian divalidasi ke Catalog Service dan bahan Racik Pesanan dihitung dari `assembly-prices.json`.
 - `POST /api/orders/:id/payment-proof` — Upload file bukti bayar (`multipart/form-data`, field `file`), mengubah `paymentStatus` menjadi `waitingVerification`.
-- `PATCH /api/orders/:id/status` *(Admin)* — Transisi status (`{ "status", "note", "rejectionReason" }`) sesuai alur valid `OrderStatus`.
+- `PATCH /api/orders/:id/status` *(Admin)* — Transisi status (`{ "status", "note", "rejectionReason", "courierId" }`) sesuai alur valid `OrderStatus`.
 - `PATCH /api/orders/:id/payment` *(Admin)* — Verifikasi pembayaran (`{ "paymentStatus": "paid" | "rejected", "note" }`).
 - `PATCH /api/orders/:id/courier` *(Admin)* — Tugaskan kurir (`{ "courierId" }`).
 - `POST /api/orders/:id/cancel` — Pelanggan membatalkan order selama status masih `pendingConfirmation`.
 
-### Reports *(Admin)*
-- `GET /api/reports/summary?from=YYYY-MM-DD&to=YYYY-MM-DD` — Ringkasan omzet, jumlah pesanan selesai, dan produk terlaris.
+### Payment Management (`/api/payments`)
+- `GET /api/payments/info` — Info rekening bank & catatan QRIS dari Catalog Service (`store_settings`).
+- `GET /api/payments` *(Admin)* — Daftar semua data pembayaran (`?status=...&method=...&from=...&to=...`).
+- `GET /api/payments/:orderId` *(Auth)* — Detail pembayaran satu pesanan (pemilik atau Admin).
+- `POST /api/payments/:orderId/proof` *(Auth)* — Upload bukti pembayaran (`multipart/form-data`, field `file`).
+- `PATCH /api/payments/:orderId/verify` *(Admin)* — Verifikasi pembayaran (`{ "paymentStatus": "paid" | "rejected", "note" }`).
+
+### Delivery Management (`/api/deliveries`) *(Auth)*
+- `GET /api/deliveries` *(Admin)* — Daftar penugasan pengiriman (`?status=...&courierId=...`).
+- `GET /api/deliveries/:orderId` *(Auth)* — Status pengiriman satu pesanan (pemilik atau Admin).
+- `PATCH /api/deliveries/:orderId/assign` *(Admin)* — Tugaskan kurir (`{ "courierId" }`).
+- `PATCH /api/deliveries/:orderId/status` *(Admin)* — Update status pengiriman (`assigned` | `pickedUp` | `onTheWay` | `delivered` | `failed` | `cancelled`), otomatis sinkron dengan status pesanan & ketersediaan kurir.
+
+### Reports
+- `GET /api/reports/summary?from=YYYY-MM-DD&to=YYYY-MM-DD` *(Admin)* — Ringkasan omzet, rata-rata transaksi, metode layanan, tren harian, dan produk terlaris (default: `paymentStatus=paid` dan bukan `rejected`/`cancelled`, dapat dioverride dengan `?status=...` / `?paymentStatus=...`).
+- `GET /api/reports/transactions?from=...&to=...&limit=50&offset=0` *(Admin)* — Daftar transaksi rinci untuk laporan Admin.
+- `GET /api/reports/history?status=...&serviceType=...&from=...&to=...` *(Auth)* — Riwayat pesanan (milik pelanggan atau semua untuk Admin).
